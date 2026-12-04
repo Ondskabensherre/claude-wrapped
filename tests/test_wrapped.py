@@ -124,7 +124,8 @@ class Parsing(unittest.TestCase):
         d["k"] = "x"
         pack = os.path.join(self.dir, "mac.json")
         wrapped.export_pack({self.path: d}, "Mac", pack)
-        raw = open(pack, encoding="utf-8").read()
+        with open(pack, encoding="utf-8") as f:
+            raw = f.read()
         self.assertNotIn("C:\\\\Users", raw)            # no paths leave the machine
         self.assertNotIn("hunter2", raw)
         dev, extra = wrapped.load_pack(pack)
@@ -135,7 +136,7 @@ class Parsing(unittest.TestCase):
         merged.update(extra)
         s = wrapped.aggregate(merged, "2026", share=False)
         self.assertEqual(s["sessions"], 2)
-        self.assertEqual(sorted(x[0] for x in s["devices"]), ["Mac", wrapped.this_device()])
+        self.assertEqual(sorted(x[0] for x in s["devices"]), sorted(["Mac", wrapped.this_device()]))
         self.assertIn("Atlas", json.dumps(s["top_projects"]))
         per = {r["device"]: r for r in s["per_device"]}
         self.assertEqual(set(per), {"Mac", wrapped.this_device()})
@@ -156,7 +157,8 @@ class Demo(unittest.TestCase):
         self.assertGreater(s["cost"], 0)
         html_path = os.path.join(root, "w.html")
         wrapped.write_html(s, html_path)
-        self.assertIn("shop-backend", open(html_path, encoding="utf-8").read())
+        with open(html_path, encoding="utf-8") as f:
+            self.assertIn("shop-backend", f.read())
         self.assertNotIn("shop-backend", json.dumps(wrapped.aggregate(files, "2026", share=True)))
 
 
