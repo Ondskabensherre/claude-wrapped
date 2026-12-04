@@ -15,7 +15,7 @@ python wrapped.py            # this year, opens the slideshow
 python wrapped.py --demo     # no history yet? see it with made-up data
 ```
 
-Needs Python 3.9 or newer. Works with the Claude Code CLI and the desktop app, on Windows, macOS and Linux.
+Needs Python 3.10 or newer. Works with the Claude Code CLI and the desktop app, on Windows, macOS and Linux.
 
 ## What you get
 
