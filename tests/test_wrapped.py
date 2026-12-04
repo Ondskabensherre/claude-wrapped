@@ -122,25 +122,25 @@ class Parsing(unittest.TestCase):
     def test_device_pack_round_trip(self):
         _, d = wrapped.parse_file((self.path, False))
         d["k"] = "x"
-        pack = os.path.join(self.dir, "mac.json")
-        wrapped.export_pack({self.path: d}, "Mac", pack)
+        pack = os.path.join(self.dir, "laptop.json")
+        wrapped.export_pack({self.path: d}, "Laptop", pack)
         with open(pack, encoding="utf-8") as f:
             raw = f.read()
         self.assertNotIn("C:\\\\Users", raw)            # no paths leave the machine
         self.assertNotIn("hunter2", raw)
         dev, extra = wrapped.load_pack(pack)
-        self.assertEqual(dev, "Mac")
+        self.assertEqual(dev, "Laptop")
         e = next(iter(extra.values()))
         self.assertEqual(e["minutes"], d["minutes"])
         merged = {"local": dict(d, minutes=[m + 10_000 for m in d["minutes"]])}
         merged.update(extra)
         s = wrapped.aggregate(merged, "2026", share=False)
         self.assertEqual(s["sessions"], 2)
-        self.assertEqual(sorted(x[0] for x in s["devices"]), sorted(["Mac", wrapped.this_device()]))
+        self.assertEqual(sorted(x[0] for x in s["devices"]), sorted(["Laptop", wrapped.this_device()]))
         self.assertIn("Atlas", json.dumps(s["top_projects"]))
         per = {r["device"]: r for r in s["per_device"]}
-        self.assertEqual(set(per), {"Mac", wrapped.this_device()})
-        self.assertEqual(per["Mac"]["sessions"] + per[wrapped.this_device()]["sessions"], s["sessions"])
+        self.assertEqual(set(per), {"Laptop", wrapped.this_device()})
+        self.assertEqual(per["Laptop"]["sessions"] + per[wrapped.this_device()]["sessions"], s["sessions"])
         s3 = wrapped.aggregate(merged, "2026", share=True)
         self.assertNotIn("Atlas", json.dumps(s3))
 
